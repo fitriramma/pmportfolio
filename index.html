@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Fitri Ramadhany portfolio</title>
+<meta name="description" content="Portfolio of Fitri Ramadhany, Project Coordinator based in Bandung, Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout preserved. Visual theme: warm ivory, sage green and dusty peach, with editorial serif headings. */
+:root{
+  --white:#FFFAF0;
+  --mist:#F0F1E9;
+  --soft-w:#F4E9DF;
+  --soft-m:#E5ECE5;
+  --navy:#61786A;
+  --navy-2:#465D50;
+  --on-navy:#FFFAF0;
+  --num:#E5BBAA;
+  --ink:#35483D;
+  --muted:#68766B;
+  --line:rgba(97,120,106,.22);
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+.white{background:var(--white);--soft:var(--soft-w);--mut:#68766B}
+.mist{background:var(--mist);--soft:var(--soft-m);--mut:#68766B}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  background:var(--white);color:var(--ink);
+  font-family:var(--font-body);font-size:1rem;line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--white);z-index:30}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em;color:var(--ink)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+.on-brown :focus-visible,.copy:focus-visible,.result a:focus-visible,.btn.solid:focus-visible,.nav-cta:focus-visible{outline-color:var(--on-navy);box-shadow:0 0 0 5px var(--navy)}
+
+.wrap{
+  width:100%;max-width:1160px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.eyebrow{
+  font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--navy);margin-bottom:.75rem;
+}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--white);border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex;align-items:center;gap:1.25rem;min-height:58px}
+.nav-brand{font-family:var(--font-display);font-weight:800;white-space:nowrap;text-decoration:none;font-size:1.1rem;line-height:1.05;color:var(--navy)}
+.nav-links{
+  display:flex;align-items:center;gap:.25rem;margin-left:auto;min-width:0;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  text-decoration:none;white-space:nowrap;font-size:.92rem;font-weight:500;
+  padding:.5rem .8rem;border-radius:8px;color:var(--navy);
+}
+.nav-links a:hover{background:rgba(97,120,106,.12)}
+.nav-links a.nav-cta{background:var(--navy);color:var(--on-navy);margin-left:.25rem;font-weight:600}
+.nav-links a.nav-cta:hover{background:var(--navy-2)}
+@media (max-width:760px){.nav-brand{display:none}.nav-links{margin-left:0}}
+
+/* ---------- Hero ---------- */
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding-block:clamp(2.5rem,6vw,4.5rem) clamp(3rem,7vw,5rem);
+}
+.hero-copy{display:flex;flex-direction:column;gap:1.2rem;min-width:0}
+.hero h1{font-size:clamp(2.6rem,7.4vw,4.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.hero .role{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:700;color:var(--navy)}
+.hero .pitch{font-size:1.15rem;color:var(--muted);max-width:34rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:10px;
+  font-weight:600;font-size:.98rem;text-decoration:none;border:2px solid var(--navy);color:var(--navy);background:transparent
+}
+.btn:hover{background:rgba(97,120,106,.12)}
+.btn.solid{background:var(--navy);color:var(--on-navy)}
+.btn.solid:hover{background:var(--navy-2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.75rem}
+.stat{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:1rem 1.1rem;min-width:0}
+.stat b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;color:var(--num)}
+.stat span{display:block;font-size:.88rem;line-height:1.4;color:var(--on-navy);margin-top:.3rem}
+.hero-photo{position:relative;justify-self:end;width:100%;max-width:440px;aspect-ratio:4/5;isolation:isolate}
+.hero{overflow:hidden}
+.hero-photo::before{content:"";position:absolute;width:132%;aspect-ratio:1;left:-16%;top:50%;transform:translateY(-50%);border-radius:50%;background:linear-gradient(165deg,#F0E2D8 0%,#C9D7CB 55%,#829889 100%);z-index:-2}
+.hero-photo::after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:var(--navy);left:-14px;top:-14px;z-index:-1}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:24px;filter:none;box-shadow:0 20px 44px rgba(70,93,80,.18)}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-photo{order:-1;justify-self:stretch;max-width:100%;aspect-ratio:5/4}
+  .hero-photo img{object-position:50% 22%}
+  .hero-photo::before{width:108%;left:-4%}
+  .hero-photo{margin-bottom:1.75rem}
+  .hero-copy{position:relative;z-index:1}
+}
+@media (max-width:560px){
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat{display:grid;grid-template-columns:7.8rem minmax(0,1fr);align-items:center;gap:.75rem}
+  .stat b{font-size:1.55rem}
+  .stat span{margin-top:0}
+}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:62px}
+.band{padding-block:clamp(3.5rem,8vw,6rem)}
+.band h2{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:800;max-width:22ch}
+.lede{color:var(--mut);font-size:1.08rem;max-width:44rem;margin-top:1rem}
+.head{margin-bottom:2.25rem}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:16px;padding:1.5rem 1.6rem;min-width:0}
+.card h3{font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
+.card p{color:var(--mut)}
+
+/* ---------- Case study ---------- */
+.case{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch}
+@media (max-width:900px){.case{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:1.4rem;margin:0}
+.facts dt{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:.3rem}
+.facts dd{margin:0;max-width:40rem;color:var(--mut)}
+.results{display:grid;gap:.9rem}
+@media (min-width:520px) and (max-width:900px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){.results{grid-template-rows:repeat(3,1fr)}}
+.result{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:1.3rem 1.4rem;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.result b{display:block;font-family:var(--font-display);font-weight:800;font-size:2rem;line-height:1.1;color:var(--num)}
+.result span{display:block;margin-top:.4rem;font-size:.92rem;color:var(--on-navy);line-height:1.45}
+.result a{color:var(--num);font-weight:600;text-underline-offset:3px}
+
+/* ---------- Workflow ---------- */
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+@media (max-width:900px){.flow.two{grid-template-columns:minmax(0,1fr)}}
+.panel-card{background:var(--soft);border-radius:16px;padding:1.5rem 1.6rem;min-width:0}
+.panel-card h3{font-size:1.2rem;margin-bottom:1rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.steps li{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.75rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps .k{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.steps .t{color:var(--mut)}
+.steps .t b{font-weight:700;color:var(--ink)}
+.playbook li{grid-template-columns:2.2rem minmax(0,1fr)}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:520px){.shots{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;min-width:0}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
+.shot{
+  display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--white);cursor:zoom-in;position:relative;
+}
+.shot img{display:block;width:100%;height:auto}
+.shot::after{
+  content:"Enlarge";position:absolute;right:.5rem;bottom:.5rem;
+  background:var(--navy);color:var(--on-navy);font:600 .72rem/1 var(--font-body);
+  padding:.35rem .6rem;border-radius:999px;opacity:0;transition:opacity .15s;
+}
+.shot:hover::after,.shot:focus-visible::after{opacity:1}
+@media (hover:none){.shot::after{opacity:1}}
+.callout{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:1.1rem 1.3rem;font-weight:600;margin-top:1rem}
+.side{display:grid;gap:1rem;min-width:0}
+
+/* ---------- Documentation ---------- */
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media (max-width:900px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.docs{grid-template-columns:minmax(0,1fr)}}
+.docs li{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:1.2rem 1.2rem 1.4rem;min-width:0}
+.docs small{display:block;font-weight:600;color:var(--num);font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+.docs b{font-family:var(--font-display);font-size:1.12rem;line-height:1.2;font-weight:700;color:var(--on-navy)}
+
+/* ---------- Dhailly ---------- */
+.pipeline{list-style:none;margin:0 0 2rem;padding:0;display:flex;gap:.5rem;align-items:stretch}
+.pipeline li{
+  flex:1 1 0;min-width:0;background:var(--navy);color:var(--on-navy);border-radius:12px;
+  padding:.85rem .6rem;text-align:center;font-weight:600;position:relative;font-size:.95rem
+}
+.pipeline li:not(:last-child)::after{content:"\2192";position:absolute;right:-.85rem;top:50%;transform:translateY(-50%);color:var(--navy);font-weight:800;z-index:1}
+@media (max-width:760px){
+  .pipeline{flex-direction:column;gap:1.1rem}
+  .pipeline li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.05rem;transform:translateX(-50%)}
+}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem;align-items:stretch}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.big-stats{display:grid;gap:1rem}
+@media (min-width:520px) and (max-width:900px){.big-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){.big-stats{grid-template-rows:repeat(3,1fr)}}
+.big{background:var(--soft);border-radius:16px;padding:1.2rem 1.3rem;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.big b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;color:var(--navy)}
+.big span{display:block;color:var(--mut);margin-top:.3rem;font-size:.95rem;line-height:1.4}
+.sub{margin-top:clamp(3rem,6vw,4.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media (max-width:900px){.sub{grid-template-columns:minmax(0,1fr)}}
+.sub h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:1rem}
+.sub p+p{margin-top:.8rem}
+.sub p{color:var(--mut)}
+
+/* ---------- Templates ---------- */
+.tpl-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;margin-bottom:1.75rem}
+@media (max-width:900px){.tpl-head{grid-template-columns:minmax(0,1fr)}}
+.tpl+.tpl{margin-top:clamp(3rem,6vw,4.5rem)}
+.tpl h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:1rem}
+.badge{display:inline-block;background:var(--navy);color:var(--on-navy);font-size:.8rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+.ticks{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.6rem}
+.ticks li{position:relative;padding-left:1.4rem;color:var(--mut)}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--navy)}
+.tpl-head .ticks{margin:0}
+.stack{display:grid;gap:.9rem;min-width:0}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.81fr);gap:.9rem;align-items:start}
+@media (max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Organization ---------- */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.75rem}
+@media (max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
+.statbox{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:1.4rem 1.5rem;min-width:0}
+.statbox b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1;color:var(--num)}
+.statbox span{display:block;margin-top:.35rem;color:var(--on-navy);line-height:1.45}
+
+/* ---------- Contact ---------- */
+.contact{padding-block:clamp(3.5rem,8vw,6rem)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+@media (max-width:900px){.contact .grid{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-bottom:2rem;max-width:16ch}
+.ct-box{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem);max-width:36rem}
+.ct{display:grid;gap:1.25rem;margin:0}
+.ct dt{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--num);margin-bottom:.2rem}
+.ct dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;font-size:1.08rem;overflow-wrap:anywhere;color:var(--on-navy)}
+.ct a{text-underline-offset:3px}
+.copy{
+  font:600 .78rem/1 var(--font-body);color:var(--on-navy);background:transparent;
+  border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.45rem .8rem;cursor:pointer
+}
+.copy:hover{background:var(--navy-2)}
+.contact figure{max-width:340px;justify-self:end;width:100%;position:relative;isolation:isolate}
+.contact{overflow:hidden}
+.contact figure::before{content:"";position:absolute;width:130%;aspect-ratio:1;left:-15%;top:50%;transform:translateY(-50%);border-radius:50%;background:linear-gradient(165deg,#F0E2D8 0%,#C9D7CB 55%,#829889 100%);z-index:-1}
+@media (max-width:900px){.contact figure{justify-self:start}}
+.contact img{display:block;width:100%;height:auto;border-radius:22px;filter:none;box-shadow:0 20px 44px rgba(70,93,80,.18)}
+footer{background:var(--mist);color:var(--navy);font-size:.85rem}
+footer .wrap{padding-block:1.25rem}
+
+/* ---------- Lightbox ---------- */
+.lb{
+  position:fixed;inset:0;z-index:50;background:rgba(48,67,56,.96);display:none;
+  padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+.lb.open{display:block}
+.lb-scroll{width:100%;height:100%;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+.lb img{display:block;margin:auto;height:auto;width:max(100%,820px);max-width:none;border-radius:8px;background:var(--white)}
+.lb.narrow img{width:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lb-close{
+  position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));
+  font:600 .9rem var(--font-body);color:var(--navy);background:var(--on-navy);border:0;
+  border-radius:999px;padding:.6rem 1.1rem;cursor:pointer
+}
+.lb-cap{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(18px + env(safe-area-inset-top,0px));right:7rem;color:var(--on-navy);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">Fitri<br>Ramadhany</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#excelerate">Excelerate</a>
+      <a href="#dhailly">Dhailly</a>
+      <a href="#templates">Templates</a>
+      <a href="#organization">Organization</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero white" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Fitri Ramadhany</h1>
+      <p class="role">Project Coordinator</p>
+      <p class="pitch">I keep teams, vendors, and timelines on track, from first plan to final report.</p>
+      <div class="btns">
+        <a class="btn" href="#excelerate">View my work</a>
+        <a class="btn solid" href="#contact">Get in touch &#8599;</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>7 yrs</b><span>running a fashion business end to end</span></div>
+        <div class="stat"><b>300–500</b><span>products coordinated per year</span></div>
+        <div class="stat"><b>&lt;1 hr</b><span>to compile team reports, down from a full day</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/portrait.jpg" alt="Portrait of Fitri Ramadhany, smiling, wearing a hijab and a dark blazer" width="490" height="703" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="band mist">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">At a glance</p>
+      <h2>What I bring to a project team</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Planning &amp; documentation</h3>
+        <p>RCA, Project Initiation Document, Work Breakdown Structure (timeline and milestone plans), risk registers, through to final reports and presentations.</p>
+      </div>
+      <div class="card">
+        <h3>Team &amp; vendor coordination</h3>
+        <p>Weekly operating rhythms for remote teams; supplier and manufacturer coordination from sample approval to QC.</p>
+      </div>
+      <div class="card">
+        <h3>Tracking &amp; reporting</h3>
+        <p>Central progress trackers, consistent follow-ups, and consolidated reports checked for format, data accuracy and language.</p>
+      </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <p>ClickUp · Trello · Google Workspace · Microsoft Excel &amp; Word · ChatGPT, Claude, Gemini, NotebookLM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="excelerate" class="band white">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Excelerate · Oct 2026 – Dec 2026</p>
+      <h2>Bringing structure to a global remote team</h2>
+    </div>
+    <div class="case">
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Served as Project Coordinator for a global remote team across two consecutive Project Management programs.</dd></div>
+        <div><dt>Context</dt><dd>Two case studies: why teams struggle to adopt project management tools, and how to improve a course launch, each ending with practical recommendations.</dd></div>
+        <div><dt>Challenge</dt><dd>Coordination ran ad hoc in group chat, which made it hard to track tasks, progress, and each member's contribution. Each member worked on a different part of the deliverable, and the final report had to follow a professional project management document structure.</dd></div>
+        <div><dt>What I did</dt><dd>Designed the team's weekly operating system: a 6-day workflow, defined roles, and a task execution playbook. Followed up on, reviewed, and gave feedback on each member's work, then consolidated everything into one project report with a consistent, professional structure.</dd></div>
+      </dl>
+      <div class="results">
+        <div class="result"><b>1–2 days early</b><span>Every weekly deliverable was completed ahead of deadline</span></div>
+        <div class="result"><b>5+ reports</b><span>Consolidated and all passed Department Associate review</span></div>
+        <div class="result"><b>100%</b><span>Peer &amp; manager rating in the 360° feedback report (<a href="https://drive.google.com/file/d/1O-p7l8ADS1xRXG9Kg3jirfjhrSs4ekfc/view?usp=sharing" target="_blank" rel="noopener">view feedback report</a>)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Excelerate · How the team worked</p>
+      <h2>A weekly rhythm and a repeatable reporting flow</h2>
+    </div>
+    <div class="flow two">
+      <div class="side">
+        <div class="panel-card">
+          <h3>6-day workflow</h3>
+          <ol class="steps">
+            <li><span class="k">Day 1</span><span class="t"><b>Prepare:</b> read materials before the meeting</span></li>
+            <li><span class="k">Day 2</span><span class="t"><b>Discuss:</b> set direction as a team</span></li>
+            <li><span class="k">Days 3–4</span><span class="t"><b>Execute:</b> work on assigned tasks</span></li>
+            <li><span class="k">Day 5</span><span class="t"><b>Compile:</b> merge inputs, flag gaps</span></li>
+            <li><span class="k">Day 6</span><span class="t"><b>Finalize:</b> review, revise, submit</span></li>
+          </ol>
+        </div>
+        <div class="panel-card">
+          <h3>Task execution playbook</h3>
+          <ol class="steps playbook">
+            <li><span class="k">01</span><span class="t"><b>Upload:</b> docs into the shared Drive folder</span></li>
+            <li><span class="k">02</span><span class="t"><b>Peer review:</b> comment on unclear points</span></li>
+            <li><span class="k">03</span><span class="t"><b>Compile:</b> merge into one Google Doc</span></li>
+            <li><span class="k">04</span><span class="t"><b>Review together:</b> flag issues, suggest fixes</span></li>
+            <li><span class="k">05</span><span class="t"><b>Follow up:</b> chase open comments in Chat</span></li>
+            <li><span class="k">06</span><span class="t"><b>Finalize:</b> revise and export to PDF</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="side">
+        <div class="shots">
+          <figure>
+            <button class="shot" type="button" data-full="img/chat.jpg" data-cap="Task assignment in Google Chat" aria-label="Enlarge screenshot: task assignment in Google Chat"><img src="img/chat.jpg" alt="Google Chat thread assigning a task to members with a named reviewer" width="230" height="486"></button>
+            <figcaption>Task assignment in Google Chat: members and a reviewer for each task</figcaption>
+          </figure>
+          <figure>
+            <button class="shot" type="button" data-full="img/drive.jpg" data-cap="Shared Drive folders" aria-label="Enlarge screenshot: shared Drive folders"><img src="img/drive.jpg" alt="Shared Drive folder tree with weekly folders for two internship programs" width="192" height="320"></button>
+            <figcaption>Shared Drive folders</figcaption>
+          </figure>
+        </div>
+        <p class="callout">Result: clear task ownership for the team, and every weekly deliverable submitted 1–2 days before the deadline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Excelerate · Project documentation</p>
+      <h2>End-to-end documentation, built with the team</h2>
+      <p class="lede">I built and collaborated on the full document set, reviewed and edited the final presentation, and co-presented it to program coordinators.</p>
+    </div>
+    <ol class="docs">
+      <li><small>01</small><b>Define problem / RCA</b></li>
+      <li><small>02</small><b>Project Initiation Document (PID) / Charter</b></li>
+      <li><small>03</small><b>Risk Register</b></li>
+      <li><small>04</small><b>Work breakdown structure (WBS)</b></li>
+      <li><small>05</small><b>Timeline &amp; milestone plan</b></li>
+      <li><small>06</small><b>Stakeholder communication plan</b></li>
+      <li><small>07</small><b>Execution &amp; Monitoring</b></li>
+      <li><small>08</small><b>Final recommendation &amp; presentation</b></li>
+    </ol>
+  </div>
+</section>
+
+<section id="dhailly" class="band mist">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Dhailly · Coordination · 2016 – 2023</p>
+      <h2>Running production from sample to launch</h2>
+    </div>
+    <ol class="pipeline" aria-label="Production flow">
+      <li>Sample approval</li>
+      <li>Fabric procurement</li>
+      <li>Garment production</li>
+      <li>Quality control</li>
+      <li>Launch</li>
+    </ol>
+    <div class="split">
+      <figure>
+        <button class="shot" type="button" data-full="img/dhailly-ig.jpg" data-cap="Dhailly's Instagram" aria-label="Enlarge screenshot: Dhailly Instagram feed"><img src="img/dhailly-ig.jpg" alt="Grid of Dhailly Instagram posts showing modest fashion products" width="1063" height="669"></button>
+        <figcaption>Dhailly's Instagram: products I took from sample approval to launch.</figcaption>
+      </figure>
+      <div class="big-stats">
+        <div class="big"><b>300–500</b><span>products produced per year</span></div>
+        <div class="big"><b>5x</b><span>growth in peak monthly revenue</span></div>
+        <div class="big"><b>&lt;100 → 20,000+</b><span>Instagram followers within one year</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div>
+        <p class="eyebrow">Dhailly · Relaunch planning · 2025</p>
+        <h3>Planning a relaunch in ClickUp</h3>
+        <p>In 2025 I set up a ClickUp workspace to plan a relaunch of Dhailly, from brand direction to finance.</p>
+        <p>Work was split into lists for brand direction, product development, marketing, production &amp; supply, and finance. Tasks moved through To Do, In Progress, Postponed and Closed, with dates and priorities.</p>
+      </div>
+      <figure>
+        <button class="shot" type="button" data-full="img/clickup.jpg" data-cap="ClickUp board for the Dhailly relaunch" aria-label="Enlarge screenshot: ClickUp board"><img src="img/clickup.jpg" alt="ClickUp board with To Do, In Progress, Postponed and Closed columns of relaunch tasks" width="1100" height="442"></button>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="templates" class="band white">
+  <div class="wrap">
+    <div class="tpl">
+      <div class="tpl-head">
+        <div>
+          <p class="eyebrow">Tools &amp; templates</p>
+          <h3>Project, task and ticket tracker</h3>
+          <span class="badge">Sample template</span>
+          <p class="lede" style="margin-top:0">A Google Sheets tracker I built for a soil-testing service business, filled with sample data.</p>
+        </div>
+        <ul class="ticks">
+          <li>Project, task and ticket tabs linked by IDs</li>
+          <li>Dropdowns for status, priority and owner</li>
+          <li>Summary dashboard with progress charts</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <button class="shot" type="button" data-full="img/tracker-project.jpg" data-cap="Project tracker" aria-label="Enlarge screenshot: project tracker"><img src="img/tracker-project.jpg" alt="Project tracker tab with client, service, status and priority columns" width="1045" height="181"></button>
+        <button class="shot" type="button" data-full="img/tracker-task.jpg" data-cap="Task tracker" aria-label="Enlarge screenshot: task tracker"><img src="img/tracker-task.jpg" alt="Task tracker tab with dependencies, owners and status" width="1100" height="254"></button>
+        <button class="shot" type="button" data-full="img/tracker-ticket.jpg" data-cap="Ticket tracker" aria-label="Enlarge screenshot: ticket tracker"><img src="img/tracker-ticket.jpg" alt="Ticket tracker tab with SLA days and SLA status" width="1100" height="149"></button>
+      </div>
+    </div>
+
+    <div class="tpl">
+      <div class="tpl-head">
+        <div>
+          <p class="eyebrow">Tools &amp; templates</p>
+          <h3>Customer and vendor database</h3>
+          <p class="lede" style="margin-top:0">One workbook that keeps customer and fabric-vendor records in one place, so follow-ups and re-orders are quick to find.</p>
+        </div>
+        <ul class="ticks">
+          <li>Customers: city, quantity, product, customer type (first purchase or repeat) and preferred contact channel</li>
+          <li>Vendors: fabric types, minimum order (MOQ) and relationship status (active, prospect, inactive)</li>
+          <li>Dropdowns and colour tags keep entries consistent</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <button class="shot" type="button" data-full="img/customers.jpg" data-cap="Customer database" aria-label="Enlarge screenshot: customer database"><img src="img/customers.jpg" alt="Customer database sheet with city, quantity, product and customer type columns" width="737" height="246"></button>
+        <button class="shot" type="button" data-full="img/vendors.jpg" data-cap="Fabric vendor list" aria-label="Enlarge screenshot: fabric vendor list"><img src="img/vendors.jpg" alt="Fabric vendor list with fabric types, MOQ and relationship status" width="684" height="379"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="organization" class="band mist">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Organization · Class parent coordinator · 2025 – present</p>
+      <h2>Transparent class-fund reporting</h2>
+    </div>
+    <div class="three">
+      <div class="statbox"><b>25+</b><span>parents coordinated as the teacher–parent liaison</span></div>
+      <div class="statbox"><b>IDR 5M+</b><span>in parent contributions managed per year</span></div>
+      <div class="statbox"><b>1–2</b><span>major class events organized per year</span></div>
+    </div>
+    <figure>
+      <button class="shot" type="button" data-full="img/cashflow.jpg" data-cap="Class cash-flow sheet" aria-label="Enlarge screenshot: class cash-flow sheet"><img src="img/cashflow.jpg" alt="Class cash-flow spreadsheet with income, expenses, a summary table and a pie chart" width="1100" height="343"></button>
+    </figure>
+  </div>
+</section>
+
+<section id="contact" class="contact white">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Let's keep your next project on track</h2>
+        <div class="ct-box on-brown">
+          <dl class="ct">
+            <div>
+              <dt>Phone / WhatsApp</dt>
+              <dd><span>+62 877-2894-2375</span><button class="copy" type="button" data-copy="+62 877-2894-2375">Copy</button></dd>
+              <dd style="margin-top:.4rem"><span>+62 895-2780-5299</span><button class="copy" type="button" data-copy="+62 895-2780-5299">Copy</button></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><span>fitri.ramadhany1995@gmail.com</span><button class="copy" type="button" data-copy="fitri.ramadhany1995@gmail.com">Copy</button></dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://linkedin.com/in/fitriramadhany" target="_blank" rel="noopener">linkedin.com/in/fitriramadhany</a></dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Bandung, Indonesia (GMT+7)</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <figure>
+        <img src="img/portrait.jpg" alt="Portrait of Fitri Ramadhany" width="490" height="703">
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Fitri Ramadhany · Project Coordinator · Bandung, Indonesia</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <span class="lb-cap" id="lb-cap"></span>
+  <button class="lb-close" id="lb-close" type="button">Close</button>
+  <div class="lb-scroll"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lb-img'), cap=document.getElementById('lb-cap'), closeBtn=document.getElementById('lb-close');
+  var last=null;
+  function open(btn){
+    last=btn;
+    var src=btn.getAttribute('data-full');
+    var thumb=btn.querySelector('img');
+    img.src=src; img.alt=thumb?thumb.alt:'';
+    cap.textContent=btn.getAttribute('data-cap')||'';
+    // Tall, narrow screenshots fit the screen; wide sheets scroll sideways on phones.
+    lb.classList.toggle('narrow', thumb && thumb.naturalHeight>thumb.naturalWidth*1.2);
+    lb.hidden=false; lb.classList.add('open');
+    closeBtn.focus();
+  }
+  function close(){
+    lb.classList.remove('open'); lb.hidden=true; img.removeAttribute('src');
+    if(last) last.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.shot');
+    if(b){ open(b); return; }
+    if(e.target===lb || e.target.classList.contains('lb-scroll')) close();
+  });
+  closeBtn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('open')) close(); });
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy'), label=btn.textContent;
+      function done(ok){ btn.textContent=ok?'Copied':'Select text'; setTimeout(function(){btn.textContent=label},1600); }
+      function fallback(){
+        try{
+          var span=btn.parentNode.querySelector('span'), r=document.createRange();
+          r.selectNodeContents(span); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          done(false);
+        }catch(err){ done(false); }
+      }
+      try{
+        navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
+      }catch(err){ fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
