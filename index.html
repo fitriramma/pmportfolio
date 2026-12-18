@@ -19,7 +19,7 @@
   --navy:#102E78;
   --navy-2:#1C419A;
   --on-navy:#FFFFFF;
-  --num:#BFD0FF;
+  --num:#FFE99A;
   --ink:#0F1A3A;
   --muted:#44506F;
   --line:rgba(16,46,120,.16);
@@ -61,7 +61,7 @@ a{color:inherit}
   background:var(--white);border-bottom:1px solid var(--line);
 }
 .nav .wrap{display:flex;align-items:center;gap:1.25rem;min-height:58px}
-.nav-brand{font-family:var(--font-display);font-weight:800;white-space:nowrap;text-decoration:none;font-size:1.1rem;line-height:1.05;color:var(--navy)}
+.nav-brand{font-family:var(--font-display);font-weight:800;white-space:nowrap;text-decoration:none;font-size:1.1rem;line-height:1.2;color:var(--navy)}
 .nav-links{
   display:flex;align-items:center;gap:.25rem;margin-left:auto;min-width:0;
   overflow-x:auto;scrollbar-width:none;
@@ -141,6 +141,7 @@ section{scroll-margin-top:62px}
 
 /* ---------- Workflow ---------- */
 .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+@media (min-width:901px){.flow.two{align-items:stretch}}
 @media (max-width:900px){.flow.two{grid-template-columns:minmax(0,1fr)}}
 .panel-card{background:var(--soft);border-radius:16px;padding:1.5rem 1.6rem;min-width:0}
 .panel-card h3{font-size:1.2rem;margin-bottom:1rem}
@@ -151,8 +152,17 @@ section{scroll-margin-top:62px}
 .steps .t{color:var(--mut)}
 .steps .t b{font-weight:700;color:var(--ink)}
 .playbook li{grid-template-columns:2.2rem minmax(0,1fr)}
-.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
-@media (max-width:520px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shots-wrap{min-width:0}
+/* flex-grow equals each picture's width/height ratio, so both screenshots always come out the same height */
+.shots{display:flex;gap:16px;align-items:flex-start;max-width:460px}
+.shots .shot{border:0;box-shadow:0 0 0 1px var(--line);min-width:0}
+.shots .s-chat{flex:0.4733 1 0%}
+.shots .s-drive{flex:0.6 1 0%}
+.shots-wrap .cap{font-size:.85rem;color:var(--mut);margin-top:.7rem;line-height:1.45;max-width:460px}
+@media (hover:none){.shots .shot::after{display:none}}
+.shots-wrap .cap span{display:block}
+.shots-wrap .cap span+span{margin-top:.6rem}
+@media (max-width:900px){.shots{max-width:250px;margin-inline:auto}.shots-wrap .cap{max-width:250px;margin-inline:auto;text-align:center}}
 figure{margin:0;min-width:0}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 .shot{
@@ -167,7 +177,8 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 }
 .shot:hover::after,.shot:focus-visible::after{opacity:1}
 @media (hover:none){.shot::after{opacity:1}}
-.callout{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:1.1rem 1.3rem;font-weight:600;margin-top:1rem}
+.callout{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:1.1rem 1.3rem;font-weight:600}
+@media (min-width:901px){.side-r{grid-template-rows:auto 1fr}.callout{display:flex;align-items:center;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.4;padding:1.5rem 1.8rem}}
 .side{display:grid;gap:1rem;min-width:0}
 
 /* ---------- Documentation ---------- */
@@ -225,10 +236,10 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 
 /* ---------- Contact ---------- */
 .contact{padding-block:clamp(3.5rem,8vw,6rem)}
-.contact .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.contact .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
 @media (max-width:900px){.contact .grid{grid-template-columns:minmax(0,1fr)}}
-.contact h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-bottom:2rem;max-width:16ch}
-.ct-box{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem);max-width:36rem}
+.contact h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;max-width:14ch}
+.ct-box{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem)}
 .ct{display:grid;gap:1.25rem;margin:0}
 .ct dt{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--num);margin-bottom:.2rem}
 .ct dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;font-size:1.08rem;overflow-wrap:anywhere;color:var(--on-navy)}
@@ -238,10 +249,7 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
   border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.45rem .8rem;cursor:pointer
 }
 .copy:hover{background:var(--navy-2)}
-.contact figure{max-width:340px;justify-self:end;width:100%;position:relative;isolation:isolate}
 .contact{overflow:hidden}
-@media (max-width:900px){.contact figure{justify-self:start}}
-.contact img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 20px 44px rgba(16,46,120,.2)}
 footer{background:var(--mist);color:var(--navy);font-size:.85rem}
 footer .wrap{padding-block:1.25rem}
 
@@ -265,7 +273,7 @@ footer .wrap{padding-block:1.25rem}
 <body>
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="nav-brand" href="#top">Fitri<br>Ramadhany</a>
+    <a class="nav-brand" href="#top">Fitri Ramadhany</a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#excelerate">Excelerate</a>
@@ -380,16 +388,13 @@ footer .wrap{padding-block:1.25rem}
           </ol>
         </div>
       </div>
-      <div class="side">
-        <div class="shots">
-          <figure>
-            <button class="shot" type="button" data-full="img/chat.jpg" data-cap="Task assignment in Google Chat" aria-label="Enlarge screenshot: task assignment in Google Chat"><img src="img/chat.jpg" alt="Google Chat thread assigning a task to members with a named reviewer" width="230" height="486"></button>
-            <figcaption>Task assignment in Google Chat: members and a reviewer for each task</figcaption>
-          </figure>
-          <figure>
-            <button class="shot" type="button" data-full="img/drive.jpg" data-cap="Shared Drive folders" aria-label="Enlarge screenshot: shared Drive folders"><img src="img/drive.jpg" alt="Shared Drive folder tree with weekly folders for two internship programs" width="192" height="320"></button>
-            <figcaption>Shared Drive folders</figcaption>
-          </figure>
+      <div class="side side-r">
+        <div class="shots-wrap">
+          <div class="shots">
+            <button class="shot s-chat" type="button" data-full="img/chat.jpg" data-cap="Task assignment in Google Chat" aria-label="Enlarge screenshot: task assignment in Google Chat"><img src="img/chat.jpg" alt="Google Chat thread assigning a task to members with a named reviewer" width="230" height="486"></button>
+            <button class="shot s-drive" type="button" data-full="img/drive.jpg" data-cap="Shared Drive folders" aria-label="Enlarge screenshot: shared Drive folders"><img src="img/drive.jpg" alt="Shared Drive folder tree with weekly folders for two internship programs" width="192" height="320"></button>
+          </div>
+          <p class="cap"><span>Left: task assignment in Google Chat, with members and a reviewer for each task.</span><span>Right: the shared Drive folders. Tap a screenshot to enlarge.</span></p>
         </div>
         <p class="callout">Result: clear task ownership for the team, and every weekly deliverable submitted 1–2 days before the deadline.</p>
       </div>
@@ -523,8 +528,9 @@ footer .wrap{padding-block:1.25rem}
       <div>
         <p class="eyebrow">Get in touch</p>
         <h2>Let's keep your next project on track</h2>
-        <div class="ct-box on-brown">
-          <dl class="ct">
+      </div>
+      <div class="ct-box on-brown">
+        <dl class="ct">
             <div>
               <dt>Phone / WhatsApp</dt>
               <dd><span>+62 877-2894-2375</span><button class="copy" type="button" data-copy="+62 877-2894-2375">Copy</button></dd>
@@ -543,11 +549,7 @@ footer .wrap{padding-block:1.25rem}
               <dd>Bandung, Indonesia (GMT+7)</dd>
             </div>
           </dl>
-        </div>
       </div>
-      <figure>
-        <img src="img/portrait.jpg" alt="Portrait of Fitri Ramadhany" width="490" height="703">
-      </figure>
     </div>
   </div>
 </section>
