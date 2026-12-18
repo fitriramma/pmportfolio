@@ -154,15 +154,14 @@ section{scroll-margin-top:62px}
 .playbook li{grid-template-columns:2.2rem minmax(0,1fr)}
 .shots-wrap{min-width:0}
 /* flex-grow equals each picture's width/height ratio, so both screenshots always come out the same height */
-.shots{display:flex;gap:16px;align-items:flex-start;max-width:460px}
+.shots{display:flex;gap:16px;align-items:flex-start}
 .shots .shot{border:0;box-shadow:0 0 0 1px var(--line);min-width:0}
 .shots .s-chat{flex:0.4733 1 0%}
 .shots .s-drive{flex:0.6 1 0%}
-.shots-wrap .cap{font-size:.85rem;color:var(--mut);margin-top:.7rem;line-height:1.45;max-width:460px}
+.shots-wrap .cap{font-size:.85rem;color:var(--mut);margin-top:.7rem;line-height:1.45}
 @media (hover:none){.shots .shot::after{display:none}}
 .shots-wrap .cap span{display:block}
 .shots-wrap .cap span+span{margin-top:.6rem}
-@media (max-width:900px){.shots{max-width:250px;margin-inline:auto}.shots-wrap .cap{max-width:250px;margin-inline:auto;text-align:center}}
 figure{margin:0;min-width:0}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 .shot{
@@ -178,7 +177,7 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 .shot:hover::after,.shot:focus-visible::after{opacity:1}
 @media (hover:none){.shot::after{opacity:1}}
 .callout{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:1.1rem 1.3rem;font-weight:600}
-@media (min-width:901px){.side-r{grid-template-rows:auto 1fr}.callout{display:flex;align-items:center;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.4;padding:1.5rem 1.8rem}}
+@media (min-width:901px){.side-r{grid-template-rows:auto 1fr}.callout{display:flex;align-items:center;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.4;padding:1.25rem 1.6rem}}
 .side{display:grid;gap:1rem;min-width:0}
 
 /* ---------- Documentation ---------- */
@@ -190,12 +189,12 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 .docs b{font-family:var(--font-display);font-size:1.12rem;line-height:1.2;font-weight:700;color:var(--on-navy)}
 
 /* ---------- Dhailly ---------- */
-.pipeline{list-style:none;margin:0 0 2rem;padding:0;display:flex;gap:.5rem;align-items:stretch}
+.pipeline{list-style:none;margin:0 0 2rem;padding:0;display:flex;gap:1.4rem;align-items:stretch}
 .pipeline li{
   flex:1 1 0;min-width:0;background:var(--navy);color:var(--on-navy);border-radius:12px;
   padding:.85rem .6rem;text-align:center;font-weight:600;position:relative;font-size:.95rem
 }
-.pipeline li:not(:last-child)::after{content:"\2192";position:absolute;right:-.85rem;top:50%;transform:translateY(-50%);color:var(--navy);font-weight:800;z-index:1}
+.pipeline li:not(:last-child)::after{content:"\2192";position:absolute;right:-1.15rem;top:50%;transform:translateY(-50%);color:var(--navy);font-weight:800;z-index:1}
 @media (max-width:760px){
   .pipeline{flex-direction:column;gap:1.1rem}
   .pipeline li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.05rem;transform:translateX(-50%)}
@@ -250,8 +249,25 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:.5rem;line-height:1.45}
 }
 .copy:hover{background:var(--navy-2)}
 .contact{overflow:hidden}
-footer{background:var(--mist);color:var(--navy);font-size:.85rem}
+footer{background:var(--white);color:var(--navy);font-size:.85rem;border-top:1px solid var(--line)}
 footer .wrap{padding-block:1.25rem}
+
+/* ---------- Merged: workflow, documents, feedback ---------- */
+.part+.part{margin-top:clamp(2.75rem,6vw,4rem)}
+.part-h{font-size:clamp(1.4rem,2.8vw,1.8rem);font-weight:800;margin-bottom:1.25rem}
+.part-h + .lede{margin:0 0 1.5rem}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:700px){.quotes{grid-template-columns:minmax(0,1fr)}}
+.quote{background:var(--soft);border-radius:16px;padding:1.5rem 1.6rem;display:flex;flex-direction:column;gap:1rem;min-width:0}
+.quote blockquote{margin:0;flex:1;font-size:1.05rem;line-height:1.6;color:var(--ink)}
+.quote figcaption{margin:0;font-size:.9rem;line-height:1.4;color:var(--mut)}
+.quote figcaption b{display:block;font-size:1rem;color:var(--navy)}
+.review{margin-top:1rem;background:var(--navy);color:var(--on-navy);border-radius:16px;padding:1.5rem 1.6rem;display:grid;gap:1rem;min-width:0}
+.review h4{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--num)}
+.review .rq{font-family:var(--font-display);font-weight:700;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.35}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.3rem .8rem;font-size:.88rem}
+.review a{color:var(--num);font-weight:600;text-underline-offset:3px;justify-self:start}
 
 /* ---------- Lightbox ---------- */
 .lb{
@@ -358,13 +374,16 @@ footer .wrap{padding-block:1.25rem}
   </div>
 </section>
 
-<section class="band mist">
+<section id="workflow" class="band mist">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Excelerate · How the team worked</p>
-      <h2>A weekly rhythm and a repeatable reporting flow</h2>
+      <h2>Workflow, documents, and feedback</h2>
     </div>
-    <div class="flow two">
+
+    <div class="part">
+      <h3 class="part-h">Workflow</h3>
+      <div class="flow two">
       <div class="side">
         <div class="panel-card">
           <h3>6-day workflow</h3>
@@ -399,17 +418,12 @@ footer .wrap{padding-block:1.25rem}
         <p class="callout">Result: clear task ownership for the team, and every weekly deliverable submitted 1–2 days before the deadline.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Excelerate · Project documentation</p>
-      <h2>End-to-end documentation, built with the team</h2>
-      <p class="lede">I built and collaborated on the full document set, reviewed and edited the final presentation, and co-presented it to program coordinators.</p>
     </div>
-    <ol class="docs">
+
+    <div class="part">
+      <h3 class="part-h">Documents built</h3>
+      <p class="lede">I built and collaborated on the full document set, reviewed and edited the final presentation, and co-presented it to program coordinators.</p>
+      <ol class="docs">
       <li><small>01</small><b>Define problem / RCA</b></li>
       <li><small>02</small><b>Project Initiation Document (PID) / Charter</b></li>
       <li><small>03</small><b>Risk Register</b></li>
@@ -419,10 +433,38 @@ footer .wrap{padding-block:1.25rem}
       <li><small>07</small><b>Execution &amp; Monitoring</b></li>
       <li><small>08</small><b>Final recommendation &amp; presentation</b></li>
     </ol>
+    </div>
+
+    <div class="part" id="feedback">
+      <h3 class="part-h">Feedback</h3>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>&ldquo;I truly appreciate the time and effort you put in, especially having to stay up later than planned to support me. Your willingness to step in and help made a real difference &hellip; Thank you for being so dependable and supportive.&rdquo;</blockquote>
+          <figcaption><b>Sarah T.</b>Excelerate program &middot; Dec 1</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>&ldquo;Thank you for your efforts, Fitri, you really pilot us through this training.&rdquo;</blockquote>
+          <figcaption><b>Margaret G.</b>Excelerate program &middot; Nov 30</figcaption>
+        </figure>
+      </div>
+      <div class="review">
+        <h4>360&deg; feedback report</h4>
+        <p class="rq">&ldquo;You excel in time management, delivering top-quality work on time every time.&rdquo;</p>
+        <ul class="chips" aria-label="Strengths named in the report">
+          <li>Respect &amp; safe space</li>
+          <li>Ownership</li>
+          <li>Communication</li>
+          <li>Innovative thinking</li>
+          <li>Time management</li>
+          <li>Quality of work</li>
+        </ul>
+        <a href="https://drive.google.com/file/d/1O-p7l8ADS1xRXG9Kg3jirfjhrSs4ekfc/view?usp=sharing" target="_blank" rel="noopener">Read the full report</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="dhailly" class="band mist">
+<section id="dhailly" class="band white">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Dhailly · Coordination · 2016 – 2023</p>
@@ -442,7 +484,7 @@ footer .wrap{padding-block:1.25rem}
       </figure>
       <div class="big-stats">
         <div class="big"><b>300–500</b><span>products produced per year</span></div>
-        <div class="big"><b>5x</b><span>growth in peak monthly revenue</span></div>
+        <div class="big"><b>Up to 5x</b><span>monthly revenue growth during high season</span></div>
         <div class="big"><b>&lt;100 → 20,000+</b><span>Instagram followers within one year</span></div>
       </div>
     </div>
@@ -461,7 +503,7 @@ footer .wrap{padding-block:1.25rem}
   </div>
 </section>
 
-<section id="templates" class="band white">
+<section id="templates" class="band mist">
   <div class="wrap">
     <div class="tpl">
       <div class="tpl-head">
@@ -505,14 +547,14 @@ footer .wrap{padding-block:1.25rem}
   </div>
 </section>
 
-<section id="organization" class="band mist">
+<section id="organization" class="band white">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Organization · Class parent coordinator · 2025 – present</p>
-      <h2>Transparent class-fund reporting</h2>
+      <p class="eyebrow">Organization · 2025 – present</p>
+      <h2>Class parent coordinator</h2>
     </div>
     <div class="three">
-      <div class="statbox"><b>25+</b><span>parents coordinated as the teacher–parent liaison</span></div>
+      <div class="statbox"><b>25+</b><span>parents coordinated for class needs and activities</span></div>
       <div class="statbox"><b>IDR 5M+</b><span>in parent contributions managed per year</span></div>
       <div class="statbox"><b>1–2</b><span>major class events organized per year</span></div>
     </div>
@@ -522,7 +564,7 @@ footer .wrap{padding-block:1.25rem}
   </div>
 </section>
 
-<section id="contact" class="contact white">
+<section id="contact" class="contact mist">
   <div class="wrap">
     <div class="grid">
       <div>
